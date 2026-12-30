@@ -169,17 +169,6 @@ section{padding-block:72px}
 footer{padding-block:44px 56px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 footer p{margin:0;max-width:52ch}
-
-/* graphic panels (no photos) */
-.artin,.tagart{background:linear-gradient(115deg,var(--band) 0 52%,var(--blue) 52% 68%,var(--hot) 68% 74%,var(--warm) 74% 80%,var(--band) 80%);color:var(--band-fg)}
-.artin{height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:clamp(18px,4vw,36px)}
-.artin span{font-family:var(--font-display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(56px,11vw,120px);line-height:.9}
-.artin small{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.artbox{aspect-ratio:4/5;max-width:100%;overflow:hidden}
-.artbox .artin span{font-size:clamp(48px,9vw,96px)}
-.tagart{display:flex;align-items:flex-end;padding:18px}
-.tagart span{font-family:var(--font-display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(34px,5vw,48px);line-height:.95}
-.eng .ph.tagart{aspect-ratio:16/9}
 </style>
 
 <nav class="nav" aria-label="Main">
@@ -190,6 +179,7 @@ footer p{margin:0;max-width:52ch}
       <li><a href="#story">Our journey</a></li>
       <li><a href="#engineering">Engineering</a></li>
       <li><a href="#blog">News</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#share">Share</a></li>    </ul>
   </div>
 </nav>
@@ -207,7 +197,7 @@ footer p{margin:0;max-width:52ch}
         </div>
       </div>
       <div class="hero-art">
-        <div class="frame"><div class="artin"><span>VALCO</span><small>MCKK · STEM Racing Malaysia</small></div></div>
+        <div class="frame"><img src="img/render-road.jpg" alt="Render of the white and blue VALCO Racing car on an asphalt road in the desert" width="1280" height="960"></div>
         <div class="stripe"></div>
       </div>
     </div>
@@ -240,6 +230,10 @@ footer p{margin:0;max-width:52ch}
         <div class="award"><div class="where">Northern Regional Finals</div><div class="pos">2nd Place</div><p>Runner-up overall in the Northern region.</p></div>
         <div class="award"><div class="where">Northern Regional Finals</div><div class="pos">Best Portfolio Award</div><p>Recognised for the engineering portfolio behind the car.</p></div>
       </div>
+      <figure class="trophy-shot photo">
+        <img src="img/trophies.jpg" alt="Three STEM Racing trophies: Best Portfolio Award, Fastest Car Award and Second Place" width="1400" height="1050" loading="lazy">
+        <figcaption>The trophy shelf: Best Portfolio, Fastest Car and Second Place.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -252,7 +246,10 @@ footer p{margin:0;max-width:52ch}
         <div class="pull">Fly with swift.</div>
         <p>Our poster says it best. The work happens in design software, in the workshop, in the wind tunnel and around a laptop planning the portfolio. The race itself is over in a blink.</p>
       </div>
-      <div class="artbox" aria-hidden="true"><div class="artin"><span>Design<br>Build<br>Test<br>Race</span></div></div>
+      <figure class="photo" style="margin:0">
+        <img src="img/meeting.jpg" alt="Team members in white baju Melayu gathered around a laptop and tablet in front of team posters" width="960" height="1280" loading="lazy">
+        <figcaption>Planning the portfolio and pit display with the team.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -265,15 +262,15 @@ footer p{margin:0;max-width:52ch}
       </div>
       <div class="eng">
         <article>
-          <div class="ph tagart" aria-hidden="true"><span>CAD</span></div>
+          <div class="ph"><img src="img/render-close.jpg" alt="CAD render of the car from behind showing the blue rear wing, helmeted driver and sponsor logos" width="1280" height="960" loading="lazy" style="object-position:40% 50%"></div>
           <div class="tx"><h3>Design</h3><p>The car starts as a CAD model, with the rear wing, driver canopy and sponsor livery all planned before anything is cut.</p></div>
         </article>
         <article>
-          <div class="ph tagart" aria-hidden="true"><span>Workshop</span></div>
+          <div class="ph"><img src="img/weighing.jpg" alt="The painted car standing on a small digital scale in the workshop" width="606" height="1280" loading="lazy"></div>
           <div class="tx"><h3>Build</h3><p>Sanding, painting and checking every gram. On a car this small, a little extra paint changes the weight.</p></div>
         </article>
         <article>
-          <div class="ph tagart" aria-hidden="true"><span>Wind tunnel</span></div>
+          <div class="ph"><img src="img/windtunnel.jpg" alt="Two team members watching the white car mounted on a balance inside the wind tunnel" width="720" height="1280" loading="lazy"></div>
           <div class="tx"><h3>Test</h3><p>In the wind tunnel the car sits on a balance, with thin tufts of thread showing how the air flows around it.</p></div>
         </article>
       </div>
@@ -289,6 +286,17 @@ footer p{margin:0;max-width:52ch}
       </div>
       <div class="filters" id="filters" role="group" aria-label="Filter posts"></div>
       <div class="posts" id="posts"></div>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Photos</div>
+        <h2>The atmosphere</h2>
+        <p>Tap any photo to see it larger.</p>
+      </div>
+      <div class="gal" id="gal"></div>
     </div>
   </section>
 
@@ -314,6 +322,12 @@ footer p{margin:0;max-width:52ch}
     <p>A student-run site. Thank you to our school, sponsors and everyone who has cheered us on. Find us on Instagram as <a class="igLink" target="_blank" rel="noopener">VALCO Racing Team</a>.</p>
   </div>
 </footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" id="lbClose">Close</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
 
 <script>
 /* Countdown target. Change this one line when the real date is confirmed. */
@@ -346,6 +360,17 @@ var POSTS = [
    more:['Renders like this help us check the shape and the livery long before the car is made. They also make the portfolio look sharp.']}
 ];
 
+var GALLERY = [
+  ['img/trophies.jpg','Trophies from the regional and national finals'],
+  ['img/render-road.jpg','The car rendered on an open road'],
+  ['img/awards1.jpg','Anugerah Oscar & Stella, MCKK'],
+  ['img/windtunnel.jpg','Testing in the wind tunnel'],
+  ['img/meeting.jpg','Team planning session'],
+  ['img/render-close.jpg','CAD render, rear view'],
+  ['img/weighing.jpg','Weighing the finished car'],
+  ['img/awards2.jpg','Certificates in hand'],
+  ['img/poster.jpg','Fastest Car Award poster']
+];
 
 (function(){
   var $ = function(id){return document.getElementById(id)};
@@ -408,8 +433,8 @@ var POSTS = [
     var list = POSTS.filter(function(p){ return active==='All' || p.tag===active; });
     list.forEach(function(p,i){
       var a = document.createElement('article'); a.className = 'post' + (i===0 ? ' lead' : ''); a.id = 'post-'+p.id;
-      var img = document.createElement('div'); img.className='pimg tagart'; img.setAttribute('aria-hidden','true');
-      var im = document.createElement('span'); im.textContent=p.tag; img.appendChild(im);
+      var img = document.createElement('div'); img.className='pimg';
+      var im = document.createElement('img'); im.src=p.img; im.alt=p.alt; im.loading = i===0?'eager':'lazy'; img.appendChild(im);
       var body = document.createElement('div'); body.className='pbody';
       body.innerHTML = '<span class="tag"></span><h3></h3><p class="intro"></p><div class="more"></div><div class="row"></div>';
       body.querySelector('.tag').textContent = p.tag + ' · Season 25/26';
@@ -427,5 +452,20 @@ var POSTS = [
     });
   }
   renderFilters(); renderPosts();
+
+  /* gallery + lightbox */
+  var gal = $('gal');
+  GALLERY.forEach(function(g){
+    var b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Open photo: '+g[1]);
+    var im = document.createElement('img'); im.src=g[0]; im.alt=g[1]; im.loading='lazy';
+    var sp = document.createElement('span'); sp.textContent = g[1];
+    b.appendChild(im); b.appendChild(sp);
+    b.addEventListener('click', function(){ $('lbImg').src=g[0]; $('lbImg').alt=g[1]; $('lbCap').textContent=g[1]; $('lb').hidden=false; $('lbClose').focus(); });
+    gal.appendChild(b);
+  });
+  function closeLb(){ $('lb').hidden=true; }
+  $('lbClose').addEventListener('click', closeLb);
+  $('lb').addEventListener('click', function(e){ if(e.target===$('lb')) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
 })();
 </script>
