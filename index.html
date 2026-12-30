@@ -1,0 +1,471 @@
+<title>VALCO Racing</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="VALCO Racing, the MCKK student engineering team in STEM Racing (Formula 1 in Schools).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: slanted race-livery sections, big italic condensed display type, car render on the right of the hero, countdown strip under it, news feed as the main content. */
+:root{
+  --bg:#f3f5fc; --surface:#ffffff; --fg:#0a0f35; --muted:#4b537f; --line:#d3d9f0;
+  --blue:#1a2db5; --blue-ink:#ffffff; --hot:#e0007a; --warm:#ff7a1a; --band:#0a0f35; --band-fg:#f3f5ff;
+  --font-display:'Barlow Condensed','Arial Narrow',Impact,sans-serif;
+  --font-body:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#060a22; --surface:#0e1440; --fg:#eef0ff; --muted:#9ca5d8; --line:#222b6a;
+    --blue:#6479ff; --blue-ink:#060a22; --hot:#ff3d9a; --warm:#ff9a4a; --band:#0e1440; --band-fg:#eef0ff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#060a22; --surface:#0e1440; --fg:#eef0ff; --muted:#9ca5d8; --line:#222b6a;
+  --blue:#6479ff; --blue-ink:#060a22; --hot:#ff3d9a; --warm:#ff9a4a; --band:#0e1440; --band-fg:#eef0ff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1180px;margin:0 auto;min-width:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;font-style:italic;text-transform:uppercase;line-height:.95;margin:0;text-wrap:balance;letter-spacing:.005em}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg);border-bottom:1px solid var(--line);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.brand{font-family:var(--font-display);font-weight:800;font-style:italic;font-size:26px;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{display:inline-block;width:26px;height:14px;background:var(--blue);transform:skewX(-24deg)}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;min-width:0}
+.nav ul a{display:block;padding:8px 12px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border-radius:2px}
+.nav ul a:hover{background:var(--surface)}
+@media(max-width:640px){.nav .wrap{flex-direction:column;align-items:flex-start;gap:2px}.nav ul{max-width:100%}}
+
+/* hero */
+.hero{padding-block:44px 28px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(64px,13vw,150px);margin-block:14px 18px}
+.hero h1 span{display:block;color:var(--blue)}
+.hero p.lead{font-size:clamp(18px,2.2vw,21px);max-width:34ch;margin:0 0 24px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{font-family:var(--font-display);font-weight:800;font-style:italic;text-transform:uppercase;font-size:20px;letter-spacing:.02em;
+  padding:12px 26px;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:var(--blue-ink);cursor:pointer;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:transform .15s}
+.btn:hover{transform:translateX(3px)}
+.btn.alt{background:transparent;color:var(--fg);border-color:var(--line)}
+.hero-art{position:relative}
+.hero-art .frame{overflow:hidden;clip-path:polygon(9% 0,100% 0,100% 100%,0 100%);background:var(--surface);aspect-ratio:4/3}
+.hero-art img{width:100%;height:100%;object-fit:cover}
+.stripe{position:absolute;left:-6%;bottom:-14px;width:62%;height:12px;background:linear-gradient(90deg,var(--hot),var(--warm));transform:skewX(-30deg)}
+@media(prefers-reduced-motion:no-preference){
+  .hero-art .frame{animation:slide .9s cubic-bezier(.2,.8,.2,1) both}
+  .stripe{animation:streak 1.1s .3s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes slide{from{transform:translateX(60px);opacity:.2}to{transform:none;opacity:1}}
+  @keyframes streak{from{width:0}to{width:62%}}
+}
+
+/* countdown */
+.count{background:var(--band);color:var(--band-fg);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:30px;clip-path:polygon(0 0,100% 14px,100% 100%,0 calc(100% - 14px))}
+.count .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between;padding-block:10px}
+.count h2{font-size:clamp(34px,5vw,52px)}
+.count .eyebrow{color:var(--band-fg);opacity:.75;margin-top:8px}
+.clock{display:flex;gap:10px;flex-wrap:wrap}
+.cell{background:var(--bg);color:var(--fg);min-width:78px;padding:10px 14px 8px;text-align:center;border-top:4px solid var(--hot)}
+.cell b{display:block;font-family:var(--font-mono);font-weight:700;font-size:clamp(30px,6vw,46px);line-height:1.1;font-variant-numeric:tabular-nums}
+.cell small{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* sections */
+section{padding-block:72px}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(44px,8vw,84px)}
+.sec-head p{max-width:56ch;margin:0;color:var(--muted)}
+
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.awards{grid-template-columns:minmax(0,1fr)}}
+.award{background:var(--surface);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.award::after{content:"";position:absolute;right:-24px;top:-8px;width:56px;height:140%;background:linear-gradient(var(--hot),var(--warm));opacity:.14;transform:skewX(-24deg)}
+.award .pos{font-family:var(--font-display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(40px,5vw,56px);line-height:.95;color:var(--blue)}
+.award .where{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.award p{margin:6px 0 0}
+.trophy-shot{margin-top:18px;border:1px solid var(--line);overflow:hidden;background:var(--surface)}
+.trophy-shot img{width:100%}
+
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}}
+.story p{margin:0 0 16px;max-width:60ch}
+.story .pull{font-family:var(--font-display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(28px,4vw,40px);line-height:1;color:var(--blue);margin-block:20px}
+.photo{position:relative}
+.photo img{width:100%;border:1px solid var(--line)}
+.photo figcaption{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.04em}
+
+/* engineering */
+.eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.eng{grid-template-columns:minmax(0,1fr)}}
+.eng article{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.eng .ph{aspect-ratio:3/4;overflow:hidden}
+.eng .ph img{width:100%;height:100%;object-fit:cover}
+.eng .tx{padding:18px 20px 22px}
+.eng h3{font-size:30px;margin-bottom:8px}
+.eng p{margin:0;color:var(--muted);font-size:16px}
+
+/* blog */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--blue);color:var(--blue-ink);border-color:var(--blue)}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:760px){.posts{grid-template-columns:minmax(0,1fr)}}
+.post{background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.post.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:760px){.post.lead{grid-template-columns:minmax(0,1fr)}}
+.post .pimg{aspect-ratio:16/10;overflow:hidden;background:var(--bg)}
+.post.lead .pimg{aspect-ratio:auto;min-height:280px}
+.post .pimg img{width:100%;height:100%;object-fit:cover}
+.post .pbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.post h3{font-size:clamp(30px,3.4vw,40px)}
+.tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);font-weight:700}
+.post p{margin:0;color:var(--muted);font-size:16px}
+.post .more{display:none;flex-direction:column;gap:10px}
+.post.open .more{display:flex}
+.post .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.link{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;background:none;border:0;border-bottom:2px solid var(--blue);padding:4px 0;color:var(--fg);cursor:pointer}
+.link:hover{color:var(--blue)}
+
+/* gallery */
+.gal{columns:3 220px;column-gap:14px}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid var(--line);background:var(--surface);cursor:zoom-in;break-inside:avoid;position:relative}
+.gal img{width:100%}
+.gal span{position:absolute;left:0;bottom:0;background:var(--band);color:var(--band-fg);font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px}
+.lb{position:fixed;inset:0;z-index:100;background:var(--band);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb img{max-height:80vh;max-width:100%;object-fit:contain}
+.lb p{color:var(--band-fg);margin:0;font-family:var(--font-mono);font-size:13px;text-align:center}
+.lb button{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));background:var(--bg);color:var(--fg);border:0;font-family:var(--font-mono);font-weight:700;padding:10px 14px;cursor:pointer}
+
+/* share */
+.share{background:var(--blue);color:var(--blue-ink);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding-inline:max(16px,env(safe-area-inset-left,0px));padding-block:64px;clip-path:polygon(0 18px,100% 0,100% calc(100% - 18px),0 100%)}
+.share h2{font-size:clamp(44px,8vw,84px)}
+.share p{max-width:50ch;margin:12px 0 26px;font-size:18px}
+.sbtns{display:flex;flex-wrap:wrap;gap:10px}
+.sbtn{font-family:var(--font-mono);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;
+  padding:13px 18px;background:var(--blue-ink);color:var(--blue);border:2px solid var(--blue-ink);cursor:pointer}
+.sbtn:hover{background:transparent;color:var(--blue-ink)}
+.toast{font-family:var(--font-mono);font-size:13px;margin-top:14px;min-height:20px}
+.follow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:36px;padding-top:26px;border-top:2px solid var(--blue-ink)}
+.fname{font-family:var(--font-display);font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(34px,6vw,52px);line-height:1}
+
+footer{padding-block:44px 56px;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer p{margin:0;max-width:52ch}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>VALCO Racing</a>
+    <ul>
+      <li><a href="#awards">Results</a></li>
+      <li><a href="#story">Our journey</a></li>
+      <li><a href="#engineering">Engineering</a></li>
+      <li><a href="#blog">News</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#share">Share</a></li>    </ul>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">MCKK · STEM Racing Malaysia · Season 25/26</div>
+        <h1>Valco<span>Racing</span></h1>
+        <p class="lead">Fifteen years old, one tiny car, one very real race against the clock. This is our Formula 1 in Schools journey.</p>
+        <div class="btns">
+          <a class="btn" href="#blog">Read the news</a>
+          <a class="btn alt" href="#share">Share our story</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="frame"><img src="img/render-road.jpg" alt="Render of the white and blue VALCO Racing car on an asphalt road in the desert" width="1280" height="960"></div>
+        <div class="stripe"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="count" id="countdown">
+    <div class="wrap">
+      <div>
+        <h2>Next lights out</h2>
+        <div class="eyebrow" id="cdLabel">Next regional finals · date to be confirmed</div>
+      </div>
+      <div class="clock" role="timer" aria-live="off">
+        <div class="cell"><b id="cd-d">00</b><small>Days</small></div>
+        <div class="cell"><b id="cd-h">00</b><small>Hours</small></div>
+        <div class="cell"><b id="cd-m">00</b><small>Min</small></div>
+        <div class="cell"><b id="cd-s">00</b><small>Sec</small></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="awards">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Results so far</div>
+        <h2>Podium finishes</h2>
+        <p>From the Northern Regional Finals to the National Finals, the car and the portfolio have both been recognised.</p>
+      </div>
+      <div class="awards">
+        <div class="award"><div class="where">National Finals 25/26</div><div class="pos">Fastest Car Award</div><p>The quickest car on the track at the STEM Racing National Finals.</p></div>
+        <div class="award"><div class="where">Northern Regional Finals</div><div class="pos">2nd Place</div><p>Runner-up overall in the Northern region.</p></div>
+        <div class="award"><div class="where">Northern Regional Finals</div><div class="pos">Best Portfolio Award</div><p>Recognised for the engineering portfolio behind the car.</p></div>
+      </div>
+      <figure class="trophy-shot photo">
+        <img src="img/trophies.jpg" alt="Three STEM Racing trophies: Best Portfolio Award, Fastest Car Award and Second Place" width="1400" height="1050" loading="lazy">
+        <figcaption>The trophy shelf: Best Portfolio, Fastest Car and Second Place.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="story" style="padding-top:24px">
+    <div class="wrap story">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Our journey</div>
+        <h2 style="font-size:clamp(44px,8vw,84px)">Six students. One car.</h2>
+        <p style="margin-top:20px">We are students at Malay College Kuala Kangsar (MCKK), and we compete in Formula 1 in Schools, now branded STEM Racing. Every team designs, analyses, builds and races a miniature F1 car, then presents the engineering behind it.</p>
+        <div class="pull">Fly with swift.</div>
+        <p>Our poster says it best. The work happens in design software, in the workshop, in the wind tunnel and around a laptop planning the portfolio. The race itself is over in a blink.</p>
+      </div>
+      <figure class="photo" style="margin:0">
+        <img src="img/meeting.jpg" alt="Team members in white baju Melayu gathered around a laptop and tablet in front of team posters" width="960" height="1280" loading="lazy">
+        <figcaption>Planning the portfolio and pit display with the team.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="engineering" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Under the bodywork</div>
+        <h2>How we build speed</h2>
+        <p>Three stages of the same car, from screen to scale to tunnel.</p>
+      </div>
+      <div class="eng">
+        <article>
+          <div class="ph"><img src="img/render-close.jpg" alt="CAD render of the car from behind showing the blue rear wing, helmeted driver and sponsor logos" width="1280" height="960" loading="lazy" style="object-position:40% 50%"></div>
+          <div class="tx"><h3>Design</h3><p>The car starts as a CAD model, with the rear wing, driver canopy and sponsor livery all planned before anything is cut.</p></div>
+        </article>
+        <article>
+          <div class="ph"><img src="img/weighing.jpg" alt="The painted car standing on a small digital scale in the workshop" width="606" height="1280" loading="lazy"></div>
+          <div class="tx"><h3>Build</h3><p>Sanding, painting and checking every gram. On a car this small, a little extra paint changes the weight.</p></div>
+        </article>
+        <article>
+          <div class="ph"><img src="img/windtunnel.jpg" alt="Two team members watching the white car mounted on a balance inside the wind tunnel" width="720" height="1280" loading="lazy"></div>
+          <div class="tx"><h3>Test</h3><p>In the wind tunnel the car sits on a balance, with thin tufts of thread showing how the air flows around it.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Team log</div>
+        <h2>Latest news</h2>
+        <p>Short updates from the workshop, the track and the stage.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Filter posts"></div>
+      <div class="posts" id="posts"></div>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Photos</div>
+        <h2>The atmosphere</h2>
+        <p>Tap any photo to see it larger.</p>
+      </div>
+      <div class="gal" id="gal"></div>
+    </div>
+  </section>
+
+  <div class="share" id="share">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--blue-ink);opacity:.8">Spread the word</div>
+      <h2>Share the grid</h2>
+      <p>Know someone who loves cars, engineering or school racing? Send them our page and help the team reach more people.</p>
+      <div class="sbtns">
+        <a class="sbtn" id="sWa" target="_blank" rel="noopener">WhatsApp</a>        <a class="sbtn" id="sX" target="_blank" rel="noopener">X</a>
+        <a class="sbtn" id="sTg" target="_blank" rel="noopener">Telegram</a>
+        <a class="sbtn igLink" target="_blank" rel="noopener">Instagram</a>
+        <button class="sbtn" id="sCopy" type="button">Copy link</button>
+      </div>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>VALCO Racing</strong> · Malay College Kuala Kangsar. Competing in STEM Racing Malaysia (Formula 1 in Schools).</p>
+    <p>A student-run site. Thank you to our school, sponsors and everyone who has cheered us on. Find us on Instagram as <a class="igLink" target="_blank" rel="noopener">VALCO Racing Team</a>.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" id="lbClose">Close</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<script>
+/* Countdown target. Change this one line when the real date is confirmed. */
+var TARGET = new Date('2027-03-14T09:00:00+08:00');
+
+/* Instagram account for "VALCO Racing Team". Put the exact handle here (no @) so every Instagram link opens the profile. */
+var IG_HANDLE = '';
+
+var POSTS = [
+  {id:'fastest-car', tag:'Results', title:'Fastest Car Award at the National Finals', img:'img/poster.jpg', alt:'Celebration poster for the Fastest Car Award at the STEM Racing National Finals 25/26',
+   intro:'VALCO Racing took home the Fastest Car Award at the STEM Racing National Finals 25/26.',
+   more:['This is the trophy that every team wants on race day, because it goes to the quickest car on the track. It was the result of months of design work, testing and small improvements.','Thank you to our teachers, sponsors and families. Next, we focus on making the car and the portfolio even better.']},
+  {id:'regional-trophies', tag:'Results', title:'Two trophies from the Northern Regional Finals', img:'img/trophies.jpg', alt:'Best Portfolio Award and Second Place trophies beside the Fastest Car Award',
+   intro:'Second Place overall and the Best Portfolio Award came home from the Northern Regional Finals.',
+   more:['The portfolio award means a lot to us. It rewards the thinking behind the car: the research, the testing and the way we explain our decisions.','The regional result sent us to the National Finals, where the car then won the Fastest Car Award.']},
+  {id:'wind-tunnel', tag:'Engineering', title:'A day in the wind tunnel', img:'img/windtunnel.jpg', alt:'Two team members watching the car on a balance in the wind tunnel',
+   intro:'We mounted the car on a balance and watched how the air moved around it.',
+   more:['Small pieces of thread are attached to the body so we can see where the airflow stays smooth and where it gets messy. The balance below the car measures the forces acting on it.','What we learn here feeds straight back into the design, and into the portfolio we present to the judges.']},
+  {id:'weigh-in', tag:'Engineering', title:'Weigh-in at the workshop', img:'img/weighing.jpg', alt:'The painted car standing on a digital scale',
+   intro:'Every coat of paint and every sticker counts when the whole car is this small.',
+   more:['After painting and finishing, we put the car on a precision scale to check that it stays within the rules and keeps the balance we designed.','The workshop is messy, with paint pots, sanding bits and offcuts on the bench, but this is where the car really comes together.']},
+  {id:'portfolio-planning', tag:'Team', title:'Planning the portfolio and pit display', img:'img/meeting.jpg', alt:'Team members meeting around a laptop and tablet in front of team posters',
+   intro:'The portfolio and pit display are judged just like the car, so the whole team sits down to plan them.',
+   more:['Our team posters, sponsor boards and display ideas all started as notes and sketches on a laptop and a tablet.','Working together on the writing and layout is a big reason the portfolio did so well.']},
+  {id:'oscar-stella', tag:'School', title:'Anugerah Oscar & Stella at MCKK', img:'img/awards1.jpg', alt:'Six students in formal wear holding certificates in front of the Anugerah Oscar and Stella backdrop',
+   intro:'Our school recognised our co-curricular achievements at the Anugerah Oscar & Stella night.',
+   more:['It was a great evening to dress up, collect our certificates and celebrate the season with friends and teachers.','Representing MCKK in STEM Racing has taught us teamwork, patience and how to present under pressure.']},
+  {id:'cad-to-track', tag:'Design', title:'From CAD to the track', img:'img/render-close.jpg', alt:'Render of the car from behind with blue rear wing and helmeted driver',
+   intro:'A look at the car in CAD, with the blue wing, white body and our sponsors on show.',
+   more:['Renders like this help us check the shape and the livery long before the car is made. They also make the portfolio look sharp.']}
+];
+
+var GALLERY = [
+  ['img/trophies.jpg','Trophies from the regional and national finals'],
+  ['img/render-road.jpg','The car rendered on an open road'],
+  ['img/awards1.jpg','Anugerah Oscar & Stella, MCKK'],
+  ['img/windtunnel.jpg','Testing in the wind tunnel'],
+  ['img/meeting.jpg','Team planning session'],
+  ['img/render-close.jpg','CAD render, rear view'],
+  ['img/weighing.jpg','Weighing the finished car'],
+  ['img/awards2.jpg','Certificates in hand'],
+  ['img/poster.jpg','Fastest Car Award poster']
+];
+
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  function pad(n){return String(n).padStart(2,'0')}
+
+  /* instagram */
+  var igUrl = IG_HANDLE ? 'https://www.instagram.com/' + IG_HANDLE + '/' : 'https://www.instagram.com/explore/search/keyword/?q=' + encodeURIComponent('VALCO Racing Team');
+  Array.prototype.forEach.call(document.querySelectorAll('.igLink'), function(a){ a.href = igUrl; });
+
+  /* countdown */
+  function tick(){
+    var ms = TARGET - new Date();
+    if(ms < 0){ ms = 0; $('cdLabel').textContent = 'Lights out! Follow the news below'; }
+    var s = Math.floor(ms/1000);
+    $('cd-d').textContent = pad(Math.floor(s/86400));
+    $('cd-h').textContent = pad(Math.floor(s%86400/3600));
+    $('cd-m').textContent = pad(Math.floor(s%3600/60));
+    $('cd-s').textContent = pad(s%60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* share */
+  function pageUrl(h){ return location.href.split('#')[0] + (h ? '#'+h : ''); }
+  var toastT;
+  function toast(t){ $('toast').textContent = t; clearTimeout(toastT); toastT = setTimeout(function(){ $('toast').textContent=''; }, 3500); }
+  function setShare(){
+    var u = encodeURIComponent(pageUrl()), t = encodeURIComponent('Follow VALCO Racing Team, our MCKK Formula 1 in Schools journey!');
+    $('sWa').href = 'https://wa.me/?text=' + t + '%20' + u;
+    $('sX').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+    $('sTg').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
+  }
+  setShare();
+  function copy(text){
+    var fallback = function(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok = document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); toast(ok ? 'Link copied.' : 'Copy this link: ' + text);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ toast('Link copied.'); }, fallback);
+    } else fallback();
+  }
+  $('sCopy').addEventListener('click', function(){ copy(pageUrl()); });
+
+  /* blog */
+  var active = 'All';
+  function tags(){ var a=['All']; POSTS.forEach(function(p){ if(a.indexOf(p.tag)<0) a.push(p.tag); }); return a; }
+  function renderFilters(){
+    var box = $('filters'); box.innerHTML='';
+    tags().forEach(function(t){
+      var b = document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=t;
+      b.setAttribute('aria-pressed', String(t===active));
+      b.addEventListener('click', function(){ active=t; renderFilters(); renderPosts(); });
+      box.appendChild(b);
+    });
+  }
+  function renderPosts(){
+    var box = $('posts'); box.innerHTML='';
+    var list = POSTS.filter(function(p){ return active==='All' || p.tag===active; });
+    list.forEach(function(p,i){
+      var a = document.createElement('article'); a.className = 'post' + (i===0 ? ' lead' : ''); a.id = 'post-'+p.id;
+      var img = document.createElement('div'); img.className='pimg';
+      var im = document.createElement('img'); im.src=p.img; im.alt=p.alt; im.loading = i===0?'eager':'lazy'; img.appendChild(im);
+      var body = document.createElement('div'); body.className='pbody';
+      body.innerHTML = '<span class="tag"></span><h3></h3><p class="intro"></p><div class="more"></div><div class="row"></div>';
+      body.querySelector('.tag').textContent = p.tag + ' · Season 25/26';
+      body.querySelector('h3').textContent = p.title;
+      body.querySelector('.intro').textContent = p.intro;
+      var more = body.querySelector('.more');
+      p.more.forEach(function(m){ var q=document.createElement('p'); q.textContent=m; more.appendChild(q); });
+      var row = body.querySelector('.row');
+      var rb = document.createElement('button'); rb.type='button'; rb.className='link'; rb.textContent='Read more'; rb.setAttribute('aria-expanded','false');
+      rb.addEventListener('click', function(){ var o = a.classList.toggle('open'); rb.textContent = o?'Show less':'Read more'; rb.setAttribute('aria-expanded', String(o)); });
+      var sb = document.createElement('button'); sb.type='button'; sb.className='link'; sb.textContent='Copy post link';
+      sb.addEventListener('click', function(){ copy(pageUrl('post-'+p.id)); });
+      row.appendChild(rb); row.appendChild(sb);
+      a.appendChild(img); a.appendChild(body); box.appendChild(a);
+    });
+  }
+  renderFilters(); renderPosts();
+
+  /* gallery + lightbox */
+  var gal = $('gal');
+  GALLERY.forEach(function(g){
+    var b = document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Open photo: '+g[1]);
+    var im = document.createElement('img'); im.src=g[0]; im.alt=g[1]; im.loading='lazy';
+    var sp = document.createElement('span'); sp.textContent = g[1];
+    b.appendChild(im); b.appendChild(sp);
+    b.addEventListener('click', function(){ $('lbImg').src=g[0]; $('lbImg').alt=g[1]; $('lbCap').textContent=g[1]; $('lb').hidden=false; $('lbClose').focus(); });
+    gal.appendChild(b);
+  });
+  function closeLb(){ $('lb').hidden=true; }
+  $('lbClose').addEventListener('click', closeLb);
+  $('lb').addEventListener('click', function(e){ if(e.target===$('lb')) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
+})();
+</script>
