@@ -1,3 +1,8 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VALCO Racing</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="VALCO Racing, the MCKK student engineering team in STEM Racing (Formula 1 in Schools).">
@@ -26,6 +31,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;margin:0;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
@@ -171,6 +177,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-bet
 footer p{margin:0;max-width:52ch}
 </style>
 
+</head>
+<body>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top"><i></i>VALCO Racing</a>
@@ -469,3 +477,5 @@ var GALLERY = [
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeLb(); });
 })();
 </script>
+</body>
+</html>
