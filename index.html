@@ -358,40 +358,116 @@ var TARGET = new Date('2027-03-30T00:00:00+08:00');
 /* Instagram account for "VALCO Racing Team". Put the exact handle here (no @) so every Instagram link opens the profile. */
 var IG_HANDLE = 'valco_racing';
 
+/* ============================================================
+   NEWS POSTS
+   Newest post first. To add one, copy a whole { ... }, block,
+   paste it right after "var POSTS = [" and change the text.
+   Keep the quote marks and the commas at the end of each line.
+   tag   : Results, Engineering, Team, School or Design (makes the filter buttons)
+   img   : photo file inside the img folder
+   more  : the extra paragraphs shown after "Read more"
+   ============================================================ */
 var POSTS = [
-  {id:'fastest-car', tag:'Results', title:'Fastest Car Award at the National Finals', img:'img/poster.jpg', alt:'Celebration poster for the Fastest Car Award at the STEM Racing National Finals 25/26',
-   intro:'VALCO Racing took home the Fastest Car Award at the STEM Racing National Finals 25/26.',
-   more:['This is the trophy that every team wants on race day, because it goes to the quickest car on the track. It was the result of months of design work, testing and small improvements.','Thank you to our teachers, sponsors and families. Next, we focus on making the car and the portfolio even better.']},
-  {id:'regional-trophies', tag:'Results', title:'Two trophies from the Northern Regional Finals', img:'img/trophies.jpg', alt:'Best Portfolio Award and Second Place trophies beside the Fastest Car Award',
-   intro:'Second Place overall and the Best Portfolio Award came home from the Northern Regional Finals.',
-   more:['The portfolio award means a lot to us. It rewards the thinking behind the car: the research, the testing and the way we explain our decisions.','The regional result sent us to the National Finals, where the car then won the Fastest Car Award.']},
-  {id:'wind-tunnel', tag:'Engineering', title:'A day in the wind tunnel', img:'img/windtunnel.jpg', alt:'Two team members watching the car on a balance in the wind tunnel',
-   intro:'We mounted the car on a balance and watched how the air moved around it.',
-   more:['Small pieces of thread are attached to the body so we can see where the airflow stays smooth and where it gets messy. The balance below the car measures the forces acting on it.','What we learn here feeds straight back into the design, and into the portfolio we present to the judges.']},
-  {id:'weigh-in', tag:'Engineering', title:'Weigh-in at the workshop', img:'img/weighing.jpg', alt:'The painted car standing on a digital scale',
-   intro:'Every coat of paint and every sticker counts when the whole car is this small.',
-   more:['After painting and finishing, we put the car on a precision scale to check that it stays within the rules and keeps the balance we designed.','The workshop is messy, with paint pots, sanding bits and offcuts on the bench, but this is where the car really comes together.']},
-  {id:'portfolio-planning', tag:'Team', title:'Planning the portfolio and pit display', img:'img/meeting.jpg', alt:'Team members meeting around a laptop and tablet in front of team posters',
-   intro:'The portfolio and pit display are judged just like the car, so the whole team sits down to plan them.',
-   more:['Our team posters, sponsor boards and display ideas all started as notes and sketches on a laptop and a tablet.','Working together on the writing and layout is a big reason the portfolio did so well.']},
-  {id:'oscar-stella', tag:'School', title:'Anugerah Oscar & Stella at MCKK', img:'img/awards1.jpg', alt:'Six students in formal wear holding certificates in front of the Anugerah Oscar and Stella backdrop',
-   intro:'Our school recognised our co-curricular achievements at the Anugerah Oscar & Stella night.',
-   more:['It was a great evening to dress up, collect our certificates and celebrate the season with friends and teachers.','Representing MCKK in STEM Racing has taught us teamwork, patience and how to present under pressure.']},
-  {id:'cad-to-track', tag:'Design', title:'From CAD to the track', img:'img/render-close.jpg', alt:'Render of the car from behind with blue rear wing and helmeted driver',
-   intro:'A look at the car in CAD, with the blue wing, white body and our sponsors on show.',
-   more:['Renders like this help us check the shape and the livery long before the car is made. They also make the portfolio look sharp.']}
+  {
+    id: 'fastest-car',
+    tag: 'Results',
+    title: 'Fastest Car Award at the National Finals',
+    img: 'img/poster.jpg',
+    alt: 'Celebration poster for the Fastest Car Award at the STEM Racing National Finals 25/26',
+    intro: 'VALCO Racing took home the Fastest Car Award at the STEM Racing National Finals 25/26.',
+    more: [
+      'This is the trophy that every team wants on race day, because it goes to the quickest car on the track. It was the result of months of design work, testing and small improvements.',
+      'Thank you to our teachers, sponsors and families. Next, we focus on making the car and the portfolio even better.',
+    ],
+  },
+  {
+    id: 'regional-trophies',
+    tag: 'Results',
+    title: 'Two trophies from the Northern Regional Finals',
+    img: 'img/trophies.jpg',
+    alt: 'Best Portfolio Award and Second Place trophies beside the Fastest Car Award',
+    intro: 'Second Place overall and the Best Portfolio Award came home from the Northern Regional Finals.',
+    more: [
+      'The portfolio award means a lot to us. It rewards the thinking behind the car: the research, the testing and the way we explain our decisions.',
+      'The regional result sent us to the National Finals, where the car then won the Fastest Car Award.',
+    ],
+  },
+  {
+    id: 'wind-tunnel',
+    tag: 'Engineering',
+    title: 'A day in the wind tunnel',
+    img: 'img/windtunnel.jpg',
+    alt: 'Two team members watching the car on a balance in the wind tunnel',
+    intro: 'We mounted the car on a balance and watched how the air moved around it.',
+    more: [
+      'Small pieces of thread are attached to the body so we can see where the airflow stays smooth and where it gets messy. The balance below the car measures the forces acting on it.',
+      'What we learn here feeds straight back into the design, and into the portfolio we present to the judges.',
+    ],
+  },
+  {
+    id: 'weigh-in',
+    tag: 'Engineering',
+    title: 'Weigh-in at the workshop',
+    img: 'img/weighing.jpg',
+    alt: 'The painted car standing on a digital scale',
+    intro: 'Every coat of paint and every sticker counts when the whole car is this small.',
+    more: [
+      'After painting and finishing, we put the car on a precision scale to check that it stays within the rules and keeps the balance we designed.',
+      'The workshop is messy, with paint pots, sanding bits and offcuts on the bench, but this is where the car really comes together.',
+    ],
+  },
+  {
+    id: 'portfolio-planning',
+    tag: 'Team',
+    title: 'Planning the portfolio and pit display',
+    img: 'img/meeting.jpg',
+    alt: 'Team members meeting around a laptop and tablet in front of team posters',
+    intro: 'The portfolio and pit display are judged just like the car, so the whole team sits down to plan them.',
+    more: [
+      'Our team posters, sponsor boards and display ideas all started as notes and sketches on a laptop and a tablet.',
+      'Working together on the writing and layout is a big reason the portfolio did so well.',
+    ],
+  },
+  {
+    id: 'oscar-stella',
+    tag: 'School',
+    title: 'Anugerah Oscar & Stella at MCKK',
+    img: 'img/awards1.jpg',
+    alt: 'Six students in formal wear holding certificates in front of the Anugerah Oscar and Stella backdrop',
+    intro: 'Our school recognised our co-curricular achievements at the Anugerah Oscar & Stella night.',
+    more: [
+      'It was a great evening to dress up, collect our certificates and celebrate the season with friends and teachers.',
+      'Representing MCKK in STEM Racing has taught us teamwork, patience and how to present under pressure.',
+    ],
+  },
+  {
+    id: 'cad-to-track',
+    tag: 'Design',
+    title: 'From CAD to the track',
+    img: 'img/render-close.jpg',
+    alt: 'Render of the car from behind with blue rear wing and helmeted driver',
+    intro: 'A look at the car in CAD, with the blue wing, white body and our sponsors on show.',
+    more: [
+      'Renders like this help us check the shape and the livery long before the car is made. They also make the portfolio look sharp.',
+    ],
+  },
 ];
 
+/* ============================================================
+   PHOTO GALLERY
+   Each line is: ['img/file-name.jpg', 'Caption'],
+   Paste new lines right after "var GALLERY = [".
+   ============================================================ */
 var GALLERY = [
-  ['img/trophies.jpg','Trophies from the regional and national finals'],
-  ['img/render-road.jpg','The car rendered on an open road'],
-  ['img/awards1.jpg','Anugerah Oscar & Stella, MCKK'],
-  ['img/windtunnel.jpg','Testing in the wind tunnel'],
-  ['img/meeting.jpg','Team planning session'],
-  ['img/render-close.jpg','CAD render, rear view'],
-  ['img/weighing.jpg','Weighing the finished car'],
-  ['img/awards2.jpg','Certificates in hand'],
-  ['img/poster.jpg','Fastest Car Award poster']
+  ['img/trophies.jpg', 'Trophies from the regional and national finals'],
+  ['img/render-road.jpg', 'The car rendered on an open road'],
+  ['img/awards1.jpg', 'Anugerah Oscar & Stella, MCKK'],
+  ['img/windtunnel.jpg', 'Testing in the wind tunnel'],
+  ['img/meeting.jpg', 'Team planning session'],
+  ['img/render-close.jpg', 'CAD render, rear view'],
+  ['img/weighing.jpg', 'Weighing the finished car'],
+  ['img/awards2.jpg', 'Certificates in hand'],
+  ['img/poster.jpg', 'Fastest Car Award poster'],
 ];
 
 (function(){
