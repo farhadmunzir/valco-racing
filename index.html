@@ -353,9 +353,8 @@ footer p{margin:0;max-width:52ch}
       <p>Know someone who loves cars, engineering or school racing? Send them our page and help the team reach more people.</p>
       <div class="sbtns">
         <a class="sbtn" id="sWa" target="_blank" rel="noopener">WhatsApp</a>        <a class="sbtn" id="sX" target="_blank" rel="noopener">X</a>
-        <a class="sbtn" id="sTg" target="_blank" rel="noopener">Share on Telegram</a>
         <a class="sbtn igLink" target="_blank" rel="noopener">Instagram</a>
-        <a class="sbtn" href="https://t.me/valcoracing" target="_blank" rel="noopener">Join our Telegram</a>
+        <a class="sbtn" href="https://t.me/valcoracing" target="_blank" rel="noopener">Telegram</a>
         <button class="sbtn" id="sCopy" type="button">Copy link</button>
       </div>
       <div class="toast" id="toast" role="status"></div>
@@ -543,7 +542,6 @@ var GALLERY = [
     var u = encodeURIComponent(pageUrl()), t = encodeURIComponent('Follow VALCO Racing Team, our MCKK Formula 1 in Schools journey!');
     $('sWa').href = 'https://wa.me/?text=' + t + '%20' + u;
     $('sX').href = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
-    $('sTg').href = 'https://t.me/share/url?url=' + u + '&text=' + t;
   }
   setShare();
   function copy(text){
