@@ -189,6 +189,18 @@ section{padding-block:72px}
 footer{padding-block:44px 56px;color:var(--muted);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
 footer p{margin:0;max-width:52ch}
+
+/* sponsors */
+.spons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.spons{grid-template-columns:minmax(0,1fr)}}
+.sp{background:var(--surface);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0;border-top:4px solid var(--blue)}
+.sp h3{font-size:clamp(32px,4vw,44px);overflow-wrap:anywhere}
+.sp p{margin:0;color:var(--muted);font-size:16px}
+.sp .where{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);font-weight:700}
+.sp.cta{background:var(--blue);color:var(--blue-ink);border-color:var(--blue);border-top-color:var(--hot)}
+.sp.cta p{color:var(--blue-ink)}
+.sp.cta .where{color:var(--blue-ink);opacity:.8}
+.sp.cta .sbtn{align-self:flex-start;margin-top:8px}
 </style>
 
 </head>
@@ -200,6 +212,7 @@ footer p{margin:0;max-width:52ch}
       <li><a href="#awards">Results</a></li>
       <li><a href="#story">Our journey</a></li>
       <li><a href="#engineering">Engineering</a></li>
+      <li><a href="#sponsors">Sponsors</a></li>
       <li><a href="#blog">News</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#share">Share</a></li>    </ul>
@@ -296,6 +309,17 @@ footer p{margin:0;max-width:52ch}
           <div class="tx"><h3>Test</h3><p>In the wind tunnel the car sits on a balance, with thin tufts of thread showing how the air flows around it.</p></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="sponsors" style="padding-top:24px">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">Thank you</div>
+        <h2>Our sponsors</h2>
+        <p>A team of fifteen-year-olds cannot build and race a car alone. These partners helped us get to the finals.</p>
+      </div>
+      <div class="spons" id="spons"></div>
     </div>
   </section>
 
@@ -454,6 +478,26 @@ var POSTS = [
 ];
 
 /* ============================================================
+   SPONSORS
+   Each sponsor is one { ... }, block. Paste new ones right after "var SPONSORS = [".
+   name : the sponsor's name
+   note : one short line about how they appear or what they helped with
+   url  : optional website link, or leave as ''
+   ============================================================ */
+var SPONSORS = [
+  {
+    name: 'Xperts.my',
+    note: 'Logo on our car, our team shirts and our team poster.',
+    url: '',
+  },
+  {
+    name: 'Universiti Teknologi MARA',
+    note: 'Logo on the body of our car.',
+    url: '',
+  },
+];
+
+/* ============================================================
    PHOTO GALLERY
    Each line is: ['img/file-name.jpg', 'Caption'],
    Paste new lines right after "var GALLERY = [".
@@ -513,6 +557,22 @@ var GALLERY = [
     } else fallback();
   }
   $('sCopy').addEventListener('click', function(){ copy(pageUrl()); });
+
+  /* sponsors */
+  var spBox = $('spons');
+  SPONSORS.forEach(function(sp){
+    var c = document.createElement('div'); c.className = 'sp';
+    var w = document.createElement('div'); w.className = 'where'; w.textContent = 'Sponsor';
+    var h = document.createElement('h3');
+    if(sp.url){ var a = document.createElement('a'); a.href = sp.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = sp.name; h.appendChild(a); }
+    else h.textContent = sp.name;
+    var n = document.createElement('p'); n.textContent = sp.note;
+    c.appendChild(w); c.appendChild(h); c.appendChild(n); spBox.appendChild(c);
+  });
+  var cta = document.createElement('div'); cta.className = 'sp cta';
+  cta.innerHTML = '<div class="where">Join the grid</div><h3>Sponsor us</h3><p>Want to help us reach the next final? Send us a message on Instagram.</p><a class="sbtn igLink" target="_blank" rel="noopener">Message @valco_racing</a>';
+  cta.querySelector('a').href = igUrl;
+  spBox.appendChild(cta);
 
   /* blog */
   var active = 'All';
