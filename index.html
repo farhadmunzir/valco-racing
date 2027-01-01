@@ -197,6 +197,8 @@ footer p{margin:0;max-width:52ch}
 .sp h3{font-size:clamp(32px,4vw,44px);overflow-wrap:anywhere}
 .sp p{margin:0;color:var(--muted);font-size:16px}
 .sp .where{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--hot);font-weight:700}
+.sp .plate{background:#fff;border:1px solid var(--line);height:120px;display:flex;align-items:center;justify-content:center;padding:14px;margin-bottom:6px}
+.sp .plate img{max-width:100%;max-height:100%;object-fit:contain}
 .sp.cta{background:var(--blue);color:var(--blue-ink);border-color:var(--blue);border-top-color:var(--hot)}
 .sp.cta p{color:var(--blue-ink)}
 .sp.cta .where{color:var(--blue-ink);opacity:.8}
@@ -482,17 +484,39 @@ var POSTS = [
    Each sponsor is one { ... }, block. Paste new ones right after "var SPONSORS = [".
    name : the sponsor's name
    note : one short line about how they appear or what they helped with
+   logo : the logo file in the img folder, such as 'img/logo-uitm.png',
+          or '' for no logo
    url  : optional website link, or leave as ''
    ============================================================ */
 var SPONSORS = [
   {
-    name: 'Xperts.my',
-    note: 'Logo on our car, our team shirts and our team poster.',
+    name: 'Universiti Teknologi MARA',
+    note: 'Logo on the body of our car.',
+    logo: 'img/logo-uitm.png',
     url: '',
   },
   {
-    name: 'Universiti Teknologi MARA',
+    name: 'Jabatan Perdana Menteri',
+    note: 'Supporting our journey to the finals.',
+    logo: 'img/logo-jpm.png',
+    url: '',
+  },
+  {
+    name: 'MZR',
     note: 'Logo on the body of our car.',
+    logo: 'img/logo-mzr.png',
+    url: '',
+  },
+  {
+    name: 'Class of \'87',
+    note: 'Badge on the body of our car.',
+    logo: 'img/logo-class87.png',
+    url: '',
+  },
+  {
+    name: 'Xperts.my',
+    note: 'Logo on our car, our team shirts and our team poster.',
+    logo: 'img/logo-xperts.png',
     url: '',
   },
 ];
@@ -561,6 +585,14 @@ var GALLERY = [
   var spBox = $('spons');
   SPONSORS.forEach(function(sp){
     var c = document.createElement('div'); c.className = 'sp';
+    var src = sp.logo || '';
+    if(src){
+      var plate = document.createElement('div'); plate.className = 'plate';
+      var lg = document.createElement('img'); lg.alt = sp.name + ' logo'; lg.loading = 'lazy';
+      lg.onerror = function(){ if(plate.parentNode) plate.parentNode.removeChild(plate); };
+      lg.src = src;
+      plate.appendChild(lg); c.appendChild(plate);
+    }
     var w = document.createElement('div'); w.className = 'where'; w.textContent = 'Sponsor';
     var h = document.createElement('h3');
     if(sp.url){ var a = document.createElement('a'); a.href = sp.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = sp.name; h.appendChild(a); }
